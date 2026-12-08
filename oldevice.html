@@ -115,7 +115,7 @@
       </div>
     </div>
 <div id="main" style="padding-top: 64px;">
-<h1>Using Sketchware Pro on devices lower than Android 7</h1>
+<h1>Using Sketchware Pro on Android 7 or lower</h1>
 <p>Having an older device should not mean that you can't use Sketchware Pro. Sketchware Pro is for everyone, and we created it with that in mind. </p>
 <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js" crossorigin="anonymous"></script>
 <div id="300x250-1">
@@ -123,6 +123,11 @@
   window.googletag = window.googletag || {cmd: []};
   googletag.cmd.push(function() {
     googletag.defineSlot('/21849154601,23375149959/Ad.Plus-300x250', [300, 250], '300x250-1').addService(googletag.pubads());
+    googletag.pubads().enableLazyLoad({
+      fetchMarginPercent: 50,
+      renderMarginPercent: 25,
+      mobileScaling: 1.0
+    });
     googletag.enableServices();
     googletag.display('300x250-1');
   });
@@ -131,8 +136,8 @@
 <p>You've arrived at the perfect place. If your device is running Android 5, 6, 7, or even lower, here's what you can do(in order from most preferred to least)</p>
 <ul>
   <li>Update your device to a more recent Android version such as Android 8.</li>
-  <li>Install a older Sketchware Pro version which supports Android 5, 6, or 7 by clicking <a style="color: var(--md-sys-color-primary);" href="https://github.com/Sketchware-Pro/Sketchware-Pro/releases/download/v6.4.0-rc05/Sketchware.Pro.v6.4.0-rc05-minApi21.apk">here</a>.</li>
-  <li>If you're on a android version lower than Android 5, you are unable to run Sketchware Pro.</li>
+  <li>Install an older Sketchware Pro version which supports Android 5, 6, or 7 by clicking <a style="color: var(--md-sys-color-primary);" href="https://github.com/Sketchware-Pro/Sketchware-Pro/releases/download/v6.4.0-rc05/Sketchware.Pro.v6.4.0-rc05-minApi21.apk">here</a>.</li>
+  <li>If you're on an Android version lower than Android 5, you are unable to run Sketchware Pro.</li>
 </ul>
 
 </div>
@@ -161,8 +166,8 @@
                 <h3>More</h3>
                 
                   <a href="https://github.com/Sketchware-Pro/Sketchware-Pro">GitHub</a>
-                  <a href="https://github.com/Sketchware-Pro/Sketchware-Pro-website">Website GitHub</a>
-               <a href="https://sketchware-pro.vercel.app/about">Disclaimer</a>
+                  <a href="/privacy">Privacy Policy</a>
+               <a href="/about">Disclaimer</a>
                   
                   </div>
               </div>

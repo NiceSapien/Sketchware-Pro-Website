@@ -44,8 +44,12 @@
       }
     }
 
-    // 3. Enable services ONCE for all slots
-    googletag.pubads().enableSingleRequest();
+    // 3. Enable lazy loading so slots only fetch & render when the user scrolls near them
+    googletag.pubads().enableLazyLoad({
+      fetchMarginPercent: 50,
+      renderMarginPercent: 25,
+      mobileScaling: 1.0
+    });
     googletag.enableServices();
 
     if (anchorSlot) {
@@ -299,6 +303,15 @@
             flex-wrap: wrap;
             gap: 12px;
             margin-top: 20px;
+        }
+
+        .ad-slot-center {
+            grid-column: 1 / -1;
+            margin: 12px auto;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            width: 100%;
         }
 
         @media (max-width: 950px) {
@@ -626,7 +639,7 @@
                     <h2>Support the Maintainers</h2>
                 </div>
                 <p>
-                    Sketchware Pro is completely free and open-source software maintained
+                    Sketchware Pro is completely free and source-available software maintained
                     by volunteers. You can help keep the project thriving by starring the
                     repository on GitHub, reporting bugs, contributing pull requests, or
                     supporting the team behind the project.

@@ -47,8 +47,12 @@
         }
       }
 
-      // 3. Enable services ONCE for all slots
-      googletag.pubads().enableSingleRequest();
+      // 3. Enable lazy loading so slots only fetch & render when the user scrolls near them
+      googletag.pubads().enableLazyLoad({
+        fetchMarginPercent: 50,
+        renderMarginPercent: 25,
+        mobileScaling: 1.0
+      });
       googletag.enableServices();
 
       if (anchorSlot) {
@@ -426,6 +430,61 @@
       width: 100%;
     }
 
+    /* FAQ Section */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      border-radius: 18px;
+      background-color: var(--md-sys-color-surface-container-high,
+          rgba(128, 128, 128, 0.08));
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      font-size: 1.12rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-chevron {
+      color: var(--md-sys-color-primary);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      padding: 0 20px 18px 20px;
+      font-size: 1.02rem;
+      line-height: 1.6;
+      opacity: 0.92;
+    }
+
+    .faq-answer a {
+      color: var(--md-sys-color-primary);
+      font-weight: 500;
+      text-decoration: underline;
+    }
+
     @media (max-width: 950px) {
       .hero-download {
         padding: 28px 18px;
@@ -732,6 +791,80 @@
       </div>
     </div>
 
+    <!-- Frequently Asked Questions -->
+    <section id="faq" class="m3-card">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-icon">
+            <span class="material-symbols-outlined">help</span>
+          </div>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>
+            <span>Is Sketchware Pro available on iOS, or will it ever be?</span>
+            <span class="material-symbols-outlined faq-chevron">expand_more</span>
+          </summary>
+          <div class="faq-answer">
+            No. Sketchware Pro is only available on Android, and there will probably never be an iOS version because the app relies on Android SDK tools to compile and sign APKs directly on your device.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>What is the minimum required Android version?</span>
+            <span class="material-symbols-outlined faq-chevron">expand_more</span>
+          </summary>
+          <div class="faq-answer">
+            Modern v7.0.0 builds require <strong>Android 8.0 (Oreo)</strong> or newer. If you are on an older device running <strong>Android 5.0 to 7.1</strong>, you can download our legacy build from the <a href="/oldevice">Old Device page</a>. Devices below Android 5.0 are not supported.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Is Sketchware Pro free? Does the app have ads?</span>
+            <span class="material-symbols-outlined faq-chevron">expand_more</span>
+          </summary>
+          <div class="faq-answer">
+            Yes, Sketchware Pro is completely free to download and use, and the Android app itself has <strong>no ads</strong>, paywalls, or subscriptions. (This website displays ads to help cover hosting and maintenance costs.)
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Is Sketchware Pro open source?</span>
+            <span class="material-symbols-outlined faq-chevron">expand_more</span>
+          </summary>
+          <div class="faq-answer">
+            No—Sketchware Pro is <strong>source-available</strong>, not open source. Its source code is publicly hosted on <a href="https://github.com/Sketchware-Pro/Sketchware-Pro">GitHub</a> so anyone can inspect it and contribute, but it is not released under an OSI-approved open-source license.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Where can I learn how to use Sketchware Pro?</span>
+            <span class="material-symbols-outlined faq-chevron">expand_more</span>
+          </summary>
+          <div class="faq-answer">
+            Check out the <a href="/course">official Sketchware Pro Course</a> to learn visual blocks, UI design, custom Java, and APK building step by step, or browse the <a href="/docs">Documentation</a> for detailed reference guides.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Why does Android or Play Protect warn about unknown sources?</span>
+            <span class="material-symbols-outlined faq-chevron">expand_more</span>
+          </summary>
+          <div class="faq-answer">
+            Because Sketchware Pro is distributed as a direct APK outside the Google Play Store, Android requires enabling <em>Allow from this source</em> and Google Play Protect may display a standard sideloading prompt. You can always verify the source code on <a href="https://github.com/Sketchware-Pro/Sketchware-Pro">GitHub</a>.
+          </div>
+        </details>
+      </div>
+    </section>
+
     <!-- Bottom Call-to-Action Banner -->
     <section id="main5">
       <div id="sec5">
@@ -803,7 +936,7 @@
         <h3>More</h3>
         <a href="https://github.com/Sketchware-Pro/Sketchware-Pro">GitHub</a>
         <a href="/privacy">Privacy Policy</a>
-        <a href="https://sketchware-pro.vercel.app/about">Disclaimer</a>
+        <a href="/about">Disclaimer</a>
       </div>
     </div>
     <p>
