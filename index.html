@@ -264,6 +264,7 @@ getRepoData();
     </script>
   </section>
 
+  <div id="comparison-stage">
     <div id="main-2">
    <div id="sec2">
       <h2>Fast & Easy Apps: Sketchware <a style="color: rgb(77, 119, 184);">Pro</a> vs. <a style="color: #3DDC84;">Android</a> Studio</h2><br>
@@ -281,6 +282,60 @@ getRepoData();
     </div>
     </div>
   </div>
+  </div>
+  <script>
+    (function () {
+      const stage = document.getElementById('comparison-stage');
+      const section = document.getElementById('main-2');
+      const header = document.querySelector('header');
+      if (!stage || !section) return;
+      const mobileQuery = window.matchMedia('(max-width: 950px)');
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (reducedMotionQuery.matches) return;
+
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        if (mobileQuery.matches) {
+          section.style.removeProperty('--expand');
+          if (header) header.classList.remove('is-hidden');
+          return;
+        }
+        const rect = stage.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        let raw = 0;
+
+        if (rect.top > 0) {
+          // Entering from below: expand to full-bleed as it reaches top: 0
+          raw = 1 - rect.top / (vh * 0.65);
+        } else if (rect.bottom >= vh) {
+          // Pinned at top: 0 — stay full-screen while user scrolls through the runway
+          raw = 1;
+        } else {
+          // Leaving at top: smoothly contract back into a rounded card
+          raw = (rect.bottom - vh * 0.25) / (vh * 0.75);
+        }
+
+        raw = Math.max(0, Math.min(1, raw));
+        const eased = raw * raw * (3 - 2 * raw);
+        section.style.setProperty('--expand', eased.toFixed(4));
+        if (header) {
+          header.classList.toggle('is-hidden', eased >= 0.85);
+        }
+      };
+
+      const onScroll = () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      };
+
+      update();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+    })();
+  </script>
  <div id="main-3">
 <div id="sec3">
   <h2>Apptastic Features: Sketchware <a style="color: var(--md-sys-color-primary);">Pro</a>'s Toolkit for <span class="wavy-underline">Success</span><a style="color: var(--md-sys-color-primary);">.</a></h2>
